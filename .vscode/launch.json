@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Qt App",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/src/Debug/CloudViewer.exe",
+            "cwd": "${workspaceFolder}/build/src/Debug",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "${workspaceFolder}/lib/;${env:PATH}"
+                }
+            ],
+            "console": "integratedTerminal",
+            //"preLaunchTask": "C/CPP/QT-CMake-Build"
+            "preLaunchTask": "C/CPP/QT-Build"
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+/* file only affects IntelliSense, auto-completion, navigation, 
+and #include error detection within VS Code,
+ and does not influence the actual compilation process.
+ This file is a configuration file for the VS Code C/C++ extension (ms-vscode.cpptools),
+ used to parse code and provide IntelliSense.
+ */
+{ 
+    "configurations": [
+        {
+            "name": "window-msvc",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "D:/VScode_CloudViewer/src/**",
+                "D:/usoftware/PCL 1.9.1/3rdParty/VTK/include/vtk-8.1/**",
+                "D:/usoftware/OpenNI2/Include/**",
+                "D:/usoftware/PCL 1.9.1/include/pcl-1.9/**",
+                "D:/usoftware/PCL 1.9.1/cmake/**",
+                "D:/usoftware/Qt5.14.2/5.14.2/msvc2017_64/include/**",
+                "D:/usoftware/PCL 1.9.1/3rdParty/Boost/include/boost-1_68/**",
+                "D:/usoftware/PCL 1.9.1/3rdParty/Boost/include/boost-1_68/**",
+                "D:/usoftware/PCL 1.9.1/3rdParty/Eigen/eigen3/**"
+            ],
+            "defines": [ 
+                "_DEBUG"
+            ],
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "msvc-x64",
+            "compilerPath": "D:/usoftware/VS2017/IDE/VC/Tools/MSVC/14.16.27023/bin/Hostx64/x64/cl.exe"
+        }
+    ],
+    "version": 4
+}

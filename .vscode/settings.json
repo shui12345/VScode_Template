@@ -1,0 +1,8 @@
+{
+    "cmake.generator": "Ninja",
+    "cmake.configureOnOpen": true,
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "C_Cpp.default.configurationProvider": "",
+    /* my defined variabes*/
+    "my.MSBuildPath":"D:/usoftware/VS2017/IDE/MSBuild/15.0/Bin/MSBuild.exe",
+}

@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "C/CPP/QT-CMake-Build",
+            "dependsOn": ["C/CPP/QT-Cmake","C/CPP/QT-Build"],
+            "dependsOrder": "sequence"
+        },
+        // ================= Only build using for revising in file =================//
+         {
+            "label": "C/CPP/QT-Build",
+            "type": "shell",
+            "command": "${config:my.MSBuildPath}",
+            "args": [
+                "${workspaceFolder}/build/ALL_BUILD.vcxproj",
+                "/p:Platform=x64", 
+                "/p:Configuration=Debug",
+                "/m"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$msCompile"],
+            "group": {
+                "kind": "build",              /*在多任务中只有顶层聚合任务,才需要将isDefault置true*/               
+            },
+            "detail": "cmake task"
+        },
+        {
+            "label": "C/CPP/QT-Cmake",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S", "${workspaceFolder}",
+                "-B", "${workspaceFolder}/build",
+                "-G", "Visual Studio 15 2017",             /*generate Window select msvc ,linux: 优先 Ninja 或 Unix Makefiles*/
+                "-A", "x64",                              /*select platern */
+                "-DCMAKE_BUILD_TYPE=Debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",              /*在多任务中只有顶层聚合任务,才需要将isDefault置true*/               
+            },
+            "detail": "cmake task"
+        }
+    ]
+}
